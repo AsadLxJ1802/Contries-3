@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="icon" href="./images/Contrieslogo.png">
+    <style type="text/tailwindcss"></style>
+    <title>Contries</title>
+</head>
+<body class="bg-slate-100">
+    <header class="py-[20px] bg-waite shadow-md">
+        <div class="containers flex items-center justify-between">
+            <h1 class="font-bold text-[#008000] text-[25px]">Contries</h1>
+            <div class="flex items-center gap-[30px]">
+                <button class=" like-btn relative p-[12px] border-[1px] border-transparent shadow-[0px_0px_10px_2px_#DEDEDE] rounded-[100%] flex items-center"><span class="text-[12px] absolute bg-[#F56464] py-[1px] px-[5px] rounded-[5px] text-[#fff] left-[30px] bottom-[30px] ">0</span><img src="./images/Like.png" alt="Like" width="20"></button>
+                <button class=" saved-btn relative p-[12px] border-[1px] border-transparent shadow-[0px_0px_10px_2px_#DEDEDE] rounded-[100%] flex items-center"><span class="text-[12px] absolute bg-[#1477F7] py-[1px] px-[5px] rounded-[5px] text-[#fff] left-[30px] bottom-[30px] ">0</span> <img src="./images/saved.png" alt="saved" width="20""></button>
+                <button onclick="handleModalClick()" class=" btn p-[12px] border-[1px] border-transparent shadow-[0px_0px_10px_2px_#DEDEDE]  rounded-[100%] "><img src="/images/mode-1.png" alt="Mode" width="20"></button>
+                <button onclick="handleCreateCountry()" class="btn p-[12px] border-[1px] border-transparent shadow-[0px_0px_10px_2px_#DEDEDE]  rounded-[100%] "><img src="./images/Create2.png" alt="Mode" width="20"></button>
+            </div>
+            
+        </div>
+    </header>
+    <main>
+        <section class="py-[40px]" >
+            <div class="containers">
+                <div class="flex items-center justify-between">
+                    <input class=" country-search border-[2px] bg-[#dfdcdc] focus:border-[2px] focus:border-[#46C74E] border-transparent w-[200px] py-[5px] px-[6px] rounded-[8px]" type="text" placeholder="Searching....">
+                    <select class="country-select border-[2px] border-transparent bg-[#fff]  focus:border-[2px] focus:border-[#46C74E] w-[200px] py-[5px] rounded-[8px] pl-[5px]">
+                        <option class="border-[2px] border-transparent bg-[#fff]  focus:border-[2px] focus:border-[#46C74E]" value="all">All</option>
+                    </select>
+                </div>
+                <ul class="country-list grid  grid-cols-4 gap-[30px] mt-[30px]"></ul>
+            </div>
+        </section>
+    </main>
+
+    <div id="wrapper" class="model-wrapper duration-300 scale-[0] flex items-center justify-center fixed top-0 bottom-0 left-0 right-0 backdrop-blur-[5px] bg-[#00000099]">
+        <div class="modal-inner w-[600px] h-[300px] bg-white absolute p-5 rounded-md"></div>
+    </div>
+   
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./js/contries.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

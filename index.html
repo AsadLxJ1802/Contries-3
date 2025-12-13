@@ -8,10 +8,10 @@
     <style type="text/tailwindcss"></style>
     <title>Contries</title>
 </head>
-<body class="bg-slate-100">
-    <header class="py-[20px] bg-waite shadow-md">
+<body>
+    <header class=" py-[20px] shadow-[0px_0px_20px_5px_#0008]">
         <div class="containers flex items-center justify-between">
-            <h1 class="font-bold text-[#008000] text-[25px]">Contries</h1>
+            <h1 class="font-bold  text-[25px]">Contries</h1>
             <div class="flex items-center gap-[30px]">
                 <button class=" like-btn relative p-[12px] border-[1px] border-transparent shadow-[0px_0px_10px_2px_#DEDEDE] rounded-[100%] flex items-center"><span class="text-[12px] absolute bg-[#F56464] py-[1px] px-[5px] rounded-[5px] text-[#fff] left-[30px] bottom-[30px] ">0</span><img src="./images/Like.png" alt="Like" width="20"></button>
                 <button class=" saved-btn relative p-[12px] border-[1px] border-transparent shadow-[0px_0px_10px_2px_#DEDEDE] rounded-[100%] flex items-center"><span class="text-[12px] absolute bg-[#1477F7] py-[1px] px-[5px] rounded-[5px] text-[#fff] left-[30px] bottom-[30px] ">0</span> <img src="./images/saved.png" alt="saved" width="20""></button>
@@ -25,9 +25,9 @@
         <section class="py-[40px]" >
             <div class="containers">
                 <div class="flex items-center justify-between">
-                    <input class=" country-search border-[2px] bg-[#dfdcdc] focus:border-[2px] focus:border-[#46C74E] border-transparent w-[200px] py-[5px] px-[6px] rounded-[8px]" type="text" placeholder="Searching....">
-                    <select class="country-select border-[2px] border-transparent bg-[#fff]  focus:border-[2px] focus:border-[#46C74E] w-[200px] py-[5px] rounded-[8px] pl-[5px]">
-                        <option class="border-[2px] border-transparent bg-[#fff]  focus:border-[2px] focus:border-[#46C74E]" value="all">All</option>
+                    <input class=" search-input country-search border-[2px]  border-transparent bg-[#e3e3e3] focus:border-[2px] focus:border-[#46C74E]  w-[200px] py-[5px] px-[6px] rounded-[8px]" type="text" placeholder="Searching....">
+                    <select class="country-select border-[2px] border-transparent  focus:border-[2px] focus:border-[#46C74E] w-[200px] py-[5px] rounded-[8px] pl-[5px]">
+                        <option value="all">All</option>
                     </select>
                 </div>
                 <ul class="country-list grid  grid-cols-4 gap-[30px] mt-[30px]"></ul>

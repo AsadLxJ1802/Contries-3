@@ -7,6 +7,27 @@ let elModalWrapper = document.querySelector(".model-wrapper")// Modal button
 let elModalInner = document.querySelector(".modal-inner")// Modalinner button
 
 
+let countries = get("countries") || countriesList
+
+//********************************************************************************************************
+
+// Storage save start
+function set(key, value) {
+    localStorage.setItem(key, typeof value == "object" ? JSON.stringify(value) : value)
+}
+
+function get(key) {
+    try {
+        const result = JSON.parse(localStorage.getItem(key))
+        return result
+    } 
+    catch {
+      return localStorage.getItem(key)  
+    }
+}
+set("countries", countries)
+// Storage save end
+
 //********************************************************************************************************
 
 // Modal start
@@ -42,12 +63,13 @@ function formatPopulation(value) {
 
 // Option part start
 function renderSelectOptions(arr , list) {
+    list.innerHTML = null
     let countryRes = arr.reduce((prevValue, item) => {
         if (!prevValue.includes(item.region)) { 
             prevValue.push(item.region)
         }
         return prevValue
-    },[])
+    },["all"])
     countryRes.forEach(item => {
         let elOption = document.createElement("option")
         elOption.textContent = item
@@ -56,6 +78,8 @@ function renderSelectOptions(arr , list) {
     });
 }
 renderSelectOptions(countries,elCountrySelect)
+set("countries", countries)
+
 elCountrySelect.addEventListener("change" , (evt) => {
      if (evt.target.value == "all") {
         renderCountries(countries , elCountryList)
@@ -70,10 +94,10 @@ elCountrySelect.addEventListener("change" , (evt) => {
 
 // List part start
 function renderCountries(arr , list) {
-    list.innerHTML = "";
+    list.innerHTML = null;
     arr.forEach(item => {
         let elItem = document.createElement("li")
-        elItem.className = "w-[300px] duration-300  hover:shadow-[0px_1px_10px_0px_#787878] border-[1px] border-[#F0F0F0] bg-[#fff]  rounded-[20px]  owerflow-hidden  country-item"
+        elItem.className = " w-[300px] duration-300  hover:shadow-[0px_1px_10px_0px_#787878]  border-[#F0F0F0] bg-[#fff]  rounded-[20px]  owerflow-hidden  country-item"
         elItem.innerHTML= `
         <img class=" w-[300px] h-[200px] border-b-[#000]  rounded-t-[20px]" src="${item.img}" alt="Flag" width="300" height="200">
             <div class="px-5 pt-5  ">
@@ -96,6 +120,8 @@ function renderCountries(arr , list) {
     elSavedBtn.children[0].textContent = countries.filter(item => item.saved).length
 }
 renderCountries(countries,elCountryList)
+set("countries", countries)
+
 // List part end
 
 //********************************************************************************************************
@@ -105,13 +131,24 @@ function handleLikeBtnClick(id){
     const findedObj = countries.find(item => item.id ==  id)
     findedObj.active = !findedObj.active    
     renderCountries(countries,elCountryList)
+    set("countries", countries)
+
 
 }
+elLikeBtn.addEventListener("click" , () =>{
+    const likeList = countries.filter(item => item.active)
+    renderCountries(likeList, elCountryList) 
+})
+
+
+// LikeBtn part end
+
+// Search part start
 elSearshInput.addEventListener("input" , (evt) => {
     const searchedList = countries.filter(item => item.name.toLowerCase().includes(evt.target.value.toLowerCase()) || item.capital.toLowerCase().includes(evt.target.value.toLowerCase()))
     renderCountries(searchedList,elCountryList)
 })
-// LikeBtn part end
+// Search part end
 
 //********************************************************************************************************
 
@@ -120,8 +157,14 @@ function handleSavedBtnClick(id) {
     const findedObj2 = countries.find(item => item.id == id)
     findedObj2.saved = !findedObj2.saved
     renderCountries(countries,elCountryList)
+    set("countries", countries)
+
 
 }
+elSavedBtn.addEventListener("click" , () =>{
+    const savedList = countries.filter(item => item.saved)
+    renderCountries(savedList, elCountryList) 
+})
 // Saved part end
 
 //********************************************************************************************************
@@ -135,7 +178,7 @@ function handleMoreBtnClick(id) {
         <div>
             <h2 class="font-bold text-center mb-[20px] border-b-[2px]">More information</h2>
             <div class= " flex justify-between  ">
-                <img class="w-[300px] h-[200px]" src="${moreData.img}" alt="Flag" width="300px" height="200px">
+                <img class="w-[300px] h-[200px]" src="${moreData.img}" alt="Flag" width="300" height="200">
                 <div class= "px-3" >
                     <p><span class="text-[#44B835] ">Country</span> : ${moreData.name}</p>
                     <p><span class="text-[#44B835] ">Capital</span> : ${moreData.capital}</p>
@@ -175,6 +218,7 @@ function handleSureDelete(id) {
     const deleteIndex = countries.findIndex(item => item.id == id)
     countries.splice(deleteIndex , 1)
     renderCountries(countries, elCountryList)
+    set("countries", countries)
     showModal()
 }
 // Delete part end
@@ -219,6 +263,8 @@ function handleCreateCountry() {
         setTimeout(() => {
             countries.push(data)
             renderCountries(countries, elCountryList)
+            set("countries", countries)
+            renderSelectOptions(countries, elCountrySelect)
             showModal()
         },1000)
     })
@@ -261,6 +307,7 @@ function handleUpdateCountry(id) {
         `
         setTimeout(() => {
             renderCountries(countries, elCountryList)
+            set("countries", countries)
             showModal()
         },1000)
     })

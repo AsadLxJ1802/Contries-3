@@ -1,8 +1,9 @@
 :root{
-    --clr-body: #a8a8a8;
+    --clr-body: #ffffffd6;
     --clr-text: black;
     --bg-item: #e3e3e3;
     --clr-action:black;
+    --header:#fffffff5;
 }
 
 .dark{
@@ -10,10 +11,19 @@
     --clr-text: white;
     --bg-item: rgb(140,140,140,0.543);
     --clr-action:white;
+    --header:#494848dd;
+}
+
+.dark > header{
+    box-shadow: 0 0 20px 5px #ffffffd6;
 }
 
 body{
     background-color: var(--clr-body);
+}
+
+header{
+    background-color: var(--header);
 }
 
 .containers{
@@ -32,11 +42,13 @@ body{
 
 .country-item{
     background-color: var(--bg-item);
+    box-shadow: 0 0 5px 2px #ffffffd6;
     color: var(--clr-text);
 }
 
 .search-input, .country-select{
     background-color: var(--bg-item);
+    box-shadow: 0 0 5px 4px #ffffffd6;
     color: var(--clr-text);
 }
 
